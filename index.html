@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade — CS Pedidos | Carvalho Soft</title>
+    <meta name="description" content="Política de Privacidade oficial do aplicativo CS Pedidos (com.cs.pedidos.gestao), desenvolvido pela Carvalho Soft.">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #FFD600;
+            --yellow-soft: rgba(255, 214, 0, 0.14);
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --emerald-bg: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --emerald-text: #047857;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .brand { font-family: 'Montserrat', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82em;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 0.12rem 0.4rem;
+            border-radius: 6px;
+            color: var(--slate-900);
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Top Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 0;
+        }
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+        }
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--yellow);
+            color: #000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+        .brand span { color: var(--yellow); }
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            transition: background 0.2s;
+        }
+        .contact-pill:hover { background: var(--yellow); color: #000; }
+
+        /* Hero */
+        .hero {
+            background: var(--slate-950);
+            color: #fff;
+            padding: 52px 0 68px;
+            border-bottom: 1px solid var(--slate-800);
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--yellow-soft);
+            border: 1px solid rgba(255, 214, 0, 0.35);
+            color: var(--yellow);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+        }
+        .hero h1 span { color: var(--yellow); }
+        .hero p {
+            color: var(--slate-400);
+            max-width: 740px;
+            font-size: 1rem;
+            margin-bottom: 22px;
+        }
+        .hero code {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+        .meta-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--slate-400);
+        }
+        .meta-chip {
+            background: var(--slate-900);
+            border: 1px solid var(--slate-800);
+            padding: 7px 12px;
+            border-radius: 10px;
+        }
+        .meta-chip strong { color: #fff; }
+        .meta-chip a { color: var(--yellow); font-weight: 600; }
+
+        /* Quick Summary Card (UX Layer 1) */
+        .summary-wrap { margin-top: -32px; position: relative; z-index: 10; }
+        .summary-card {
+            background: #fff;
+            border: 1px solid var(--slate-200);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.12);
+        }
+        .summary-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .summary-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--slate-900);
+        }
+        .bolt {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--yellow);
+            color: #000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .badge-green {
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald-text);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .summary-item {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .summary-item .emoji { font-size: 1.4rem; margin-bottom: 6px; }
+        .summary-item h3 { font-size: 0.88rem; color: var(--slate-900); margin-bottom: 4px; }
+        .summary-item p { font-size: 0.8rem; color: var(--slate-600); line-height: 1.5; }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            padding: 36px 0 64px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* Sidebar TOC */
+        .toc {
+            position: sticky;
+            top: 82px;
+            background: #fff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+        }
+        @media (max-width: 900px) {
+            .toc { position: static; }
+        }
+        .toc-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--slate-400);
+            margin-bottom: 10px;
+        }
+        .toc a {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--slate-600);
+            padding: 7px 10px;
+            border-radius: 8px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .toc a:hover {
+            background: var(--slate-100);
+            color: var(--slate-900);
+        }
+
+        /* Sections */
+        .content { display: flex; flex-direction: column; gap: 20px; }
+        .card {
+            scroll-margin-top: 86px;
+            background: #fff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+        }
+        .card h2 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin-bottom: 12px;
+        }
+        .card p {
+            font-size: 0.93rem;
+            color: var(--slate-600);
+            margin-bottom: 12px;
+        }
+        .card p:last-child { margin-bottom: 0; }
+        .card ul, .card ol {
+            padding-left: 20px;
+            margin-bottom: 14px;
+            color: var(--slate-600);
+            font-size: 0.91rem;
+        }
+        .card li { margin-bottom: 8px; }
+        .card li strong { color: var(--slate-900); }
+
+        .callout {
+            background: var(--slate-50);
+            border-left: 4px solid var(--yellow);
+            padding: 14px 16px;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.88rem;
+            color: var(--slate-800);
+        }
+        .callout p { margin-bottom: 8px; font-size: 0.88rem; color: var(--slate-800); }
+
+        /* Permissions Table */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            margin-top: 12px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+        thead tr { background: var(--slate-900); color: #fff; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        th, td { padding: 12px 14px; vertical-align: top; }
+        tbody tr { border-top: 1px solid var(--slate-200); color: var(--slate-600); }
+        tbody tr.safe-row { background: rgba(236, 253, 245, 0.55); }
+        td.res-name { font-weight: 700; color: var(--slate-900); white-space: nowrap; }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin: 12px 0;
+        }
+        .subcard {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+        .subcard h3 { font-size: 0.92rem; color: var(--slate-900); margin-bottom: 6px; }
+        .subcard p { font-size: 0.82rem; color: var(--slate-600); margin: 0; }
+
+        .ext-link { color: var(--slate-900); font-weight: 600; text-decoration: underline; }
+
+        /* Contact Footer Card */
+        .cta-card {
+            scroll-margin-top: 86px;
+            background: var(--slate-950);
+            color: #fff;
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .cta-card .tag {
+            color: var(--yellow);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .cta-card h2 { font-size: 1.35rem; margin: 4px 0 6px; }
+        .cta-card p { color: var(--slate-400); font-size: 0.88rem; max-width: 520px; }
+        .btn-yellow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--yellow);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 13px 22px;
+            border-radius: 999px;
+            transition: transform 0.15s;
+        }
+        .btn-yellow:hover { transform: scale(1.03); }
+
+        footer {
+            background: var(--slate-950);
+            color: var(--slate-500);
+            border-top: 1px solid var(--slate-900);
+            padding: 28px 0;
+            font-size: 0.76rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand"><span class="brand-icon">CS</span> Carvalho <span>Soft</span></div>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="container">
+            <h1>Política de Privacidade <span>— CS Pedidos</span></h1>
+            <p>Esta Política de Privacidade descreve como o aplicativo CS Pedidos coleta, utiliza, armazena e protege os dados dos usuários. Ao utilizar o aplicativo, você declara estar ciente e de acordo com os termos abaixo.</p>
+            <div class="meta-list">
+                <span class="meta-chip"><strong>Última atualização:</strong> 24 de dezembro de 2026</span>
+                <span class="meta-chip"><strong>Aplicativo:</strong> CS Pedidos (<code>com.cs.pedidos.gestao</code>)</span>
+                <span class="meta-chip"><strong>Desenvolvedor:</strong> Carvalho Soft</span>
+            </div>
+        </div>
+    </header>
+    <main class="container layout">
+        <aside class="toc" aria-label="Sumário da Política de Privacidade">
+            <div class="toc-label">Navegação Rápida</div>
+            <a href="#s1">1. Dados Coletados</a>
+            <a href="#s2">2. Finalidade do Uso dos Dados</a>
+            <a href="#s3">3. Compartilhamento de Dados</a>
+            <a href="#s4">4. Publicidade (Google AdMob)</a>
+            <a href="#s5">5. Armazenamento e Segurança</a>
+            <a href="#s6">6. Direitos do Usuário (LGPD)</a>
+            <a href="#s7">7. Retenção e Exclusão de Dados</a>
+            <a href="#s8">8. Base Legal para o Tratamento</a>
+            <a href="#s9">9. Menores de Idade</a>
+            <a href="#s10">10. Contato do Controlador</a>
+            <a href="#s11">11. Atualizações desta Política</a>
+        </aside>
+        <article class="content">
+            <section id="s1" class="card">
+                <h2>1. Dados Coletados</h2>
+                <p>Dependendo de como o aplicativo é utilizado, poderemos coletar:</p>
+                <ul>
+                    <li>Dados de cadastro: nome, e-mail, telefone, nome/razão social do estabelecimento, CNPJ/CPF (se aplicável).</li>
+                    <li>Dados de uso: itens de pedidos, valores, datas e horários, forma de pagamento.</li>
+                    <li>Dados técnicos: modelo do dispositivo, sistema operacional, identificadores de dispositivo, endereço IP e logs de acesso.</li>
+                </ul>
+            </section>
+            <section id="s2" class="card">
+                <h2>2. Finalidade do Uso dos Dados</h2>
+                <p>Os dados são utilizados para:</p>
+                <ul>
+                    <li>Permitir o cadastro e autenticação de usuários e estabelecimentos.</li>
+                    <li>Registrar, exibir e gerenciar pedidos entre o estabelecimento e seus clientes.</li>
+                    <li>Enviar notificações relacionadas a pedidos, alterações e atualizações do serviço.</li>
+                    <li>Melhorar a estabilidade, desempenho e segurança do aplicativo por meio de estatísticas e logs de uso.</li>
+                </ul>
+            </section>
+            <section id="s3" class="card">
+                <h2>3. Compartilhamento de Dados</h2>
+                <p>Os dados pessoais não são vendidos ou alugados. Podemos compartilhá-los somente nas seguintes hipóteses:</p>
+                <ul>
+                    <li>Para a operação do serviço, com prestadores de infraestrutura, hospedagem ou notificações.</li>
+                    <li>Para cumprimento de obrigação legal, ordem judicial ou requisição de autoridade competente.</li>
+                    <li>Em caso de fusão, aquisição ou reorganização societária, mantendo os mesmos níveis de proteção.</li>
+                    <li>Para a exibição de anúncios na versão gratuita, com o Google AdMob, conforme a seção 4.</li>
+                </ul>
+            </section>
+            <section id="s4" class="card">
+                <h2>4. Publicidade (Google AdMob)</h2>
+                <p>A versão gratuita do CS Pedidos exibe anúncios em formato de banner fornecidos pelo Google AdMob. Os anúncios não são exibidos para assinantes Premium nem durante o período de teste.</p>
+                <p>Para exibir e medir anúncios e prevenir fraudes, o Google AdMob pode coletar e compartilhar com o Google: o ID de publicidade do dispositivo e outros identificadores, o endereço IP (usado para estimar a localização aproximada), as interações com o app e com os anúncios, registros de falhas e informações de diagnóstico.</p>
+                <p>Quando exigido pela legislação aplicável, o aplicativo solicita o seu consentimento antes de carregar anúncios.</p>
+                <p>Você pode redefinir ou excluir o ID de publicidade nas configurações de privacidade ou de anúncios do Android. Saiba como o Google usa esses dados em: <a class="ext-link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></p>
+            </section>
+            <section id="s5" class="card">
+                <h2>5. Armazenamento e Segurança</h2>
+                <p>Os dados são armazenados em servidores ou serviços de nuvem contratados pelo controlador do aplicativo, que adotam medidas de segurança razoáveis contra acessos não autorizados, vazamentos ou destruição. Nenhum sistema é totalmente seguro e não é possível garantir segurança absoluta.</p>
+            </section>
+            <section id="s6" class="card">
+                <h2>6. Direitos do Usuário (LGPD)</h2>
+                <p>De acordo com a Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018), o usuário possui os seguintes direitos:</p>
+                <ul>
+                    <li>Confirmar se existe tratamento de dados.</li>
+                    <li>Acessar os dados pessoais armazenados.</li>
+                    <li>Solicitar correção de dados incompletos, inexatos ou desatualizados.</li>
+                    <li>Solicitar anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos.</li>
+                    <li>Solicitar a portabilidade dos dados a outro fornecedor de serviço.</li>
+                    <li>Revogar o consentimento, nos casos em que o tratamento se baseia nele.</li>
+                </ul>
+            </section>
+            <section id="s7" class="card">
+                <h2>7. Retenção e Exclusão de Dados</h2>
+                <p>Os dados são mantidos pelo tempo necessário para cumprimento das finalidades descritas nesta política ou para atender obrigações legais ou regulatórias. Após esse período, os dados poderão ser anonimizados ou excluídos de forma segura.</p>
+            </section>
+            <section id="s8" class="card">
+                <h2>8. Base Legal para o Tratamento</h2>
+                <p>O tratamento de dados pessoais é realizado com fundamento nas seguintes bases legais:</p>
+                <ul>
+                    <li>Execução de contrato relacionado ao uso do aplicativo.</li>
+                    <li>Cumprimento de obrigação legal ou regulatória.</li>
+                    <li>Legítimo interesse, respeitados os direitos fundamentais do titular.</li>
+                    <li>Consentimento do usuário, quando necessário.</li>
+                </ul>
+            </section>
+            <section id="s9" class="card">
+                <h2>9. Menores de Idade</h2>
+                <p>O aplicativo não é direcionado a menores de 18 anos. Caso identificado o tratamento de dados de menores, será feito com observância da legislação aplicável e, quando exigido, com o consentimento dos responsáveis legais.</p>
+            </section>
+            <section id="s10" class="card">
+                <h2>10. Contato do Controlador</h2>
+                <p>Em caso de dúvidas ou solicitações relacionadas aos seus dados pessoais, entre em contato:</p>
+                <p>E-mail: <a class="ext-link" href="mailto:contato@cspedidos.com.br">contato@cspedidos.com.br</a></p>
+            </section>
+            <section id="s11" class="card">
+                <h2>11. Atualizações desta Política</h2>
+                <p>Esta Política de Privacidade poderá ser atualizada a qualquer momento para refletir alterações legais, técnicas ou comerciais. Quando houver mudanças relevantes, informaremos os usuários por meio de aviso no aplicativo ou em nossos canais oficiais.</p>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <div class="container">© 2026 <strong>Carvalho Soft</strong> — CS Pedidos (<code>com.cs.pedidos.gestao</code>). Todos os direitos reservados.</div>
+    </footer>
+</body>
+</html>
